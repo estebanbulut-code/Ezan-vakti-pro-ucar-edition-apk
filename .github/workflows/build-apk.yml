@@ -15,6 +15,8 @@ jobs:
       - name: Unzip Android project
         run: |
           unzip -o ezan_vakti_pro_android_github.zip
+          sed -i 's/Ezan Vakti Pro/Ezan Vakti Ucar Version/g' app/src/main/res/values/strings.xml
+          sed -i 's/Ezan Vakti Pro/Ezan Vakti Ucar Version/g' app/src/main/assets/index.html
           printf "\nconfigurations.all {\n  exclude group: 'org.jetbrains.kotlin', module: 'kotlin-stdlib-jdk7'\n  exclude group: 'org.jetbrains.kotlin', module: 'kotlin-stdlib-jdk8'\n}\n" >> app/build.gradle
 
       - name: Set up JDK 17
@@ -39,5 +41,5 @@ jobs:
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
-          name: EzanVaktiPro-APK
+          name: EzanVakti-UcarVersion-APK
           path: app/build/outputs/apk/debug/app-debug.apk
